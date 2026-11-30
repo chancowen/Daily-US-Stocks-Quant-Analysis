@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Investors — 13F Portfolios</title>
+<link rel="icon" href="data:,">
+<title>Investors — Dashboard 2.0 (2026 Nov Ver.)</title>
 <style>
 :root,[data-theme="purple"]{--bg:#fbf9f8;--card:#ffffff;--line:#e9e2ee;--txt:#2f2739;--mut:#7d7390;--accent:#7c3aed;--deep:#3b2a52;
 --thbg:#f4effa;--thfg:#6b5d85;--hover:#f7f3fc;--shadow:0 1px 2px rgba(76,29,149,.06);--pill-bg:#faf8fc;--ptxt:#4a4157;--link:#7c3aed;
@@ -71,15 +72,26 @@ h1{font-size:16px}
 .meta{gap:14px}
 .avatar{width:42px;height:42px;font-size:16px}
 }
+/* Shared Dashboard 2.0 shell: same navigation, purple tokens and responsive type. */
+:root{--bg:#fbf9f8;--card:#ffffff;--line:#e9e2ee;--line2:#d9cfe3;--txt:#2f2739;--mut:#6f6582;--accent:#7c3aed;--deep:#3b2a52;--thbg:#f4effa;--thfg:#6b5d85;--hover:#f7f3fc;--shadow:0 1px 2px rgba(76,29,149,.06);--pill-bg:#faf8fc;--ptxt:#4a4157;--link:#7c3aed;--up:#237a52;--dn:#b9382e;--bar:#7c3aed;--font-scale:1}
+:root[data-font-size="small"]{--font-scale:.875}:root[data-font-size="large"]{--font-scale:1.125}
+*{box-sizing:border-box}html{background:var(--bg);scroll-behavior:smooth}body{margin:0;max-width:none;padding:0;min-height:100dvh;background:var(--bg);color:var(--txt);font:calc(14px * var(--font-scale))/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,"PingFang SC","Microsoft YaHei",sans-serif}
+a{text-decoration:none}a:hover{text-decoration:underline}button{font:inherit;cursor:pointer;min-height:44px}button:focus-visible,a:focus-visible{outline:0;box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--accent);border-radius:4px}
+.top{position:sticky;top:0;z-index:20;background:rgba(251,249,248,.96);border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}.topin{max-width:1600px;margin:auto;padding:12px 24px;display:flex;align-items:center;gap:24px;flex-wrap:wrap}.brand{color:var(--deep);font-weight:700;letter-spacing:.04em;white-space:nowrap}.brand b{color:var(--accent)}.brand-version{display:block;margin-top:1px;color:var(--mut);font-size:9px;font-weight:600;letter-spacing:.12em}
+.nav{display:flex;gap:2px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:3px;box-shadow:var(--shadow)}.nav a{display:inline-flex;align-items:center;min-height:44px;padding:8px 12px;color:var(--mut);border-radius:6px}.nav a:hover{background:var(--hover);text-decoration:none}.nav a.on{background:var(--accent);color:#fff;font-weight:600}
+.font-control{display:flex;align-items:center;gap:2px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:3px;box-shadow:var(--shadow)}.font-control>span{padding:0 7px;color:var(--mut);font-size:calc(11px * var(--font-scale));text-transform:uppercase;letter-spacing:.05em}.font-control button{min-width:32px;min-height:44px;padding:4px 7px;border:0;border-radius:6px;background:transparent;color:var(--txt);line-height:1}.font-control button.active{background:var(--accent);color:#fff}.font-control button:nth-of-type(1){font-size:11px}.font-control button:nth-of-type(2){font-size:14px}.font-control button:nth-of-type(3){font-size:17px}.asof{margin-left:auto;color:var(--mut);font-size:calc(12px * var(--font-scale));letter-spacing:.05em}.live{color:var(--up)}
+.shell{max-width:1600px;margin:0 auto;padding:0 24px 48px}.page-head{display:flex;align-items:end;justify-content:space-between;gap:20px;border-bottom:1px solid var(--line);margin-top:24px;padding-bottom:12px;margin-bottom:16px}.page-head h1{margin:0;color:var(--deep);font-size:calc(20px * var(--font-scale));letter-spacing:.04em}.sub{max-width:90ch;margin:0;color:var(--mut);font-size:calc(12px * var(--font-scale))}.pick{margin:10px 0 16px}.pick button{min-height:44px}.invtitle h2{color:var(--deep);font-size:calc(17px * var(--font-scale))}.meta .m .v{font-size:calc(19px * var(--font-scale))}.meta .m .k,.invtitle .fund,.stylechip,.src,.note{font-size:calc(11px * var(--font-scale))}.why,table,.overlap{font-size:calc(13px * var(--font-scale))}.why{line-height:1.65}.panel>div[style*="overflow-x:auto"]{border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow)}th{padding:10px}.src{line-height:1.6}.footer{margin-top:32px;border-top:1px solid var(--line);padding-top:16px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--mut);font-size:calc(11px * var(--font-scale))}
+@media(max-width:700px){.shell{padding:0 12px 32px}.topin{padding:8px 12px;gap:6px}.topin .brand{order:1}.topin .font-control{order:2;margin-left:auto}.topin .nav{order:3;width:100%;justify-content:space-between}.topin .nav a{flex:1;justify-content:center;padding:8px}.topin .asof{order:4;margin-left:0;width:100%}.page-head{display:block;margin-top:18px}.page-head h1{margin-bottom:8px}.pick{display:flex;flex-wrap:nowrap;overflow-x:auto;padding-bottom:5px}.pick button{flex:0 0 auto}.invhead{gap:10px;padding:12px}.invtitle{min-width:200px}.meta{gap:14px}.overlap{padding:12px}.wbar{min-width:145px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style></head><body>
-<div class="topbar">
-  <div class="utilbar">
-    <div class="seg"><a href="index.html">Watchlist</a><a href="investors.html" class="on">Investors</a></div>
-    <div class="themes" id="themes"></div>
-  </div>
-  <h1>Investors</h1>
-</div>
-<div class="sub">Five complementary investing philosophies, tracked via public filings. 13F data is delayed up to 45 days after quarter-end; ARK publishes holdings daily. Educational reference only &mdash; not investment advice.</div>
+<header class="top"><div class="topin">
+  <div class="brand">Dashboard <b>2.0</b><span class="brand-version">(2026 Nov Ver.)</span></div>
+  <nav class="nav" aria-label="Main navigation"><a href="index.html">Dashboard 2.0</a><a href="investors.html" class="on" aria-current="page">Investors</a></nav>
+  <div class="font-control" role="group" aria-label="Font size"><span>Font</span><button type="button" data-font-choice="small" aria-label="Use small font" aria-pressed="false" title="Small font">A</button><button type="button" data-font-choice="medium" aria-label="Use standard font" aria-pressed="true" title="Standard font">A</button><button type="button" data-font-choice="large" aria-label="Use large font" aria-pressed="false" title="Large font">A</button></div>
+  <div class="asof"><span class="live">●</span> PUBLIC FILINGS · EDUCATIONAL REFERENCE</div>
+</div></header>
+<main class="shell">
+<section class="page-head"><h1>Investors</h1><div class="sub">Five complementary investing philosophies, tracked via public filings. 13F data is delayed up to 45 days after quarter-end; ARK publishes holdings daily. Educational reference only &mdash; not investment advice.</div></section>
 
 <div class="pick" id="pick"></div>
 
@@ -236,16 +248,19 @@ h1{font-size:16px}
   <div class="src">Note: 13F shows long US equity positions only &mdash; no shorts, options overlays, cash or non-US holdings. Weights for Berkshire beyond AAPL/AXP are approximate.</div>
 </div>
 
+<footer class="footer"><span>Dashboard 2.0 (2026 Nov Ver.) · Investors</span><span>Research only · not investment advice</span></footer>
+</main>
+
 <script>
 const INVESTORS=[["buffett","1 · Buffett"],["ackman","2 · Ackman"],["klarman","3 · Klarman"],["wood","4 · Wood"],["druck","5 · Druckenmiller"]];
-function setTheme(t){document.documentElement.dataset.theme=t;try{localStorage.setItem("wl-theme",t)}catch(e){}
-document.querySelectorAll(".themes button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));}
-document.getElementById("themes").innerHTML=[["purple","Purple"],["white","White"],["dark","Dark"],["dusk","Dusk"]].map(x=>`<button data-t="${x[0]}" onclick="setTheme('${x[0]}')">${x[1]}</button>`).join("");
-setTheme((()=>{try{return localStorage.getItem("wl-theme")||"purple"}catch(e){return "purple"}})());
+const FONT_KEY="watchlist-v2-font-size";
+function setFontSize(choice,persist=true){if(!["small","medium","large"].includes(choice))choice="medium";document.documentElement.dataset.fontSize=choice;document.querySelectorAll("button[data-font-choice]").forEach(b=>{const active=b.dataset.fontChoice===choice;b.classList.toggle("active",active);b.setAttribute("aria-pressed",active?"true":"false");});if(persist)try{localStorage.setItem(FONT_KEY,choice)}catch(e){}}
+document.querySelectorAll("button[data-font-choice]").forEach(b=>b.addEventListener("click",()=>setFontSize(b.dataset.fontChoice)));
+setFontSize((()=>{try{return localStorage.getItem(FONT_KEY)||"medium"}catch(e){return "medium"}})(),false);
 function show(k){document.querySelectorAll(".panel").forEach(p=>p.classList.remove("on"));
 document.getElementById("p-"+k).classList.add("on");
-document.querySelectorAll("#pick button").forEach(b=>b.classList.toggle("on",b.dataset.k===k));}
-document.getElementById("pick").innerHTML=INVESTORS.map(x=>`<button data-k="${x[0]}" onclick="show('${x[0]}')">${x[1]}</button>`).join("");
+document.querySelectorAll("#pick button").forEach(b=>{const active=b.dataset.k===k;b.classList.toggle("on",active);b.setAttribute("aria-pressed",active?"true":"false");});}
+document.getElementById("pick").innerHTML=INVESTORS.map(x=>`<button type="button" data-k="${x[0]}" aria-pressed="false" onclick="show('${x[0]}')">${x[1]}</button>`).join("");
 const h=(location.hash||"").replace("#","");show(INVESTORS.some(x=>x[0]===h)?h:"buffett");
 </script>
 </body></html>
