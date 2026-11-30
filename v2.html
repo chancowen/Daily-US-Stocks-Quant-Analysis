@@ -13,7 +13,10 @@
   --amber:#b45309; --red:#b9382e; --blue:#6f5ba7; --shadow:0 1px 2px rgba(76,29,149,.06);
   --mono:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,"PingFang SC","Microsoft YaHei",sans-serif;
   --read:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,"PingFang SC","Microsoft YaHei",sans-serif;
+  --font-scale:1;
 }
+:root[data-font-size="small"]{--font-scale:.875}
+:root[data-font-size="large"]{--font-scale:1.125}
 *{box-sizing:border-box}html{background:var(--bg);color-scheme:light;scroll-behavior:smooth}
 body{margin:0;min-height:100dvh;background:var(--bg);color:var(--text);font:14px/1.55 var(--mono)}
 body:before{display:none}
@@ -88,8 +91,35 @@ input,select{border-radius:8px;border-color:var(--line);box-shadow:var(--shadow)
 .mini-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:8px}.mini-metric{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:9px 10px;min-width:0}
 .mini-metric .k{display:block;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.04em}.mini-metric .v{display:block;margin-top:3px;font-size:14px;font-weight:650;white-space:nowrap}
 .metric-panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.metric-panel-head strong{color:var(--deep);font-size:14px}.metric-panel-head span{color:var(--muted);font-size:11px}
+.font-control{display:flex;align-items:center;gap:2px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:3px;box-shadow:var(--shadow)}
+.font-control>span{padding:0 7px;color:var(--muted);font-size:calc(11px * var(--font-scale));text-transform:uppercase;letter-spacing:.05em}
+.font-control button{min-width:32px;min-height:44px;padding:4px 7px;border:0;border-radius:6px;line-height:1}
+.font-control button:nth-of-type(1){font-size:11px}.font-control button:nth-of-type(2){font-size:14px}.font-control button:nth-of-type(3){font-size:17px}
+.mobile-sort{display:none}
+body{font-size:calc(14px * var(--font-scale))}
+.tag,.name-cell,.delta,.pillar,.legend,.stat .l,.news-card .sources,.detail-metric .k,.mini-metric .k{font-size:calc(10px * var(--font-scale))}
+.metric .lab,.lab,.metric .sub,.bar-row,.pair,.filters button,.subpanel table,.footer,.metrics-toggle,.metric-group h4,.metric-panel-head span,.pillar b,th button{font-size:calc(11px * var(--font-scale))}
+.asof,.hint,.stance,.queue li,table,.empty{font-size:calc(12px * var(--font-scale))}
+h3{font-size:calc(13px * var(--font-scale))}
+.note,.callout,.news-card p,.method ul,.detail-metric .v,.mini-metric .v,.metric-panel-head strong{font-size:calc(14px * var(--font-scale))}
+h2,.score{font-size:calc(16px * var(--font-scale))}
+.metric .val,.stat .v,.detail-head h2{font-size:calc(20px * var(--font-scale))}
+.regime{font-size:calc(30px * var(--font-scale))}
+.chart svg text{font-size:calc(10px * var(--font-scale))}
 @media(min-width:1100px){.board{grid-template-columns:280px minmax(0,1fr) 340px}.split{grid-template-columns:1fr 1fr}.news-grid{grid-template-columns:1fr 1fr}.method{grid-template-columns:1fr 1fr}.wide{grid-column:1/-1}.stock-metrics{grid-template-columns:1fr 1.45fr}.metric-group.earnings-group{grid-column:1/-1}}
-@media(max-width:700px){.shell{padding:0 12px 32px}.topin{padding:8px 12px;gap:6px}.asof{margin-left:0;width:100%}.command{grid-template-columns:1fr 1fr}.metric{padding:10px}.metric .val{font-size:16px}.queue li{grid-template-columns:64px 1fr;gap:6px}.queue li>.queue-val{grid-column:2}.section{margin-top:24px}.optional{display:none}.pane{padding:12px}.detail-body{padding:12px}.news-card{padding:12px}.regime{font-size:24px}.metric-row td{position:sticky;left:0}.stock-metrics{width:calc(100vw - 26px);max-width:calc(100vw - 26px);grid-template-columns:minmax(0,1fr);padding:12px}.mini-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.mini-metric{padding:8px}.mini-metric .v{font-size:13px}}
+@media(max-width:700px){
+  .shell{padding:0 12px 32px}.topin{padding:8px 12px;gap:6px}
+  .topin .brand{order:1}.topin .font-control{order:2;margin-left:auto}.topin .nav{order:3;width:100%;justify-content:space-between}.topin .nav a{flex:1;justify-content:center;padding:8px}.topin .asof{order:4;margin-left:0;width:100%}
+  .command{grid-template-columns:1fr 1fr}.metric{padding:10px}.metric .val{font-size:calc(16px * var(--font-scale))}.queue li{grid-template-columns:64px 1fr;gap:6px}.queue li>.queue-val{grid-column:2}.section{margin-top:24px}.optional{display:none}.pane{padding:12px}.detail-body{padding:12px}.news-card{padding:12px}.regime{font-size:calc(24px * var(--font-scale))}
+  .mobile-sort{display:block;width:100%}
+  .signal-table-wrap{overflow:hidden}.signal-table,.signal-table tbody{display:block;width:100%}.signal-table thead{display:none}
+  .signal-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"ticker score metrics" "price signal metrics";gap:5px 8px;align-items:center;padding:12px 10px;border-bottom:1px solid var(--line)}
+  .signal-row td{display:block;min-width:0;padding:0;border:0}.signal-row td.optional,.signal-row td:nth-child(10){display:none}
+  .signal-row td:nth-child(1){grid-area:ticker}.signal-row td:nth-child(3){grid-area:price;text-align:left}.signal-row td:nth-child(4){grid-area:score;text-align:right}.signal-row td:nth-child(5){grid-area:signal}.signal-row td:nth-child(9){grid-area:metrics}
+  .signal-row .name-cell{max-width:145px}.signal-row .tag{max-width:105px;white-space:normal;line-height:1.25}.signal-row .metrics-toggle{min-width:68px;min-height:44px;padding:5px 7px}
+  .metric-row{display:block;width:100%;border-bottom:1px solid var(--line)}.metric-row td{display:block;width:100%;position:static;border:0}
+  .stock-metrics{width:100%;max-width:100%;grid-template-columns:minmax(0,1fr);padding:12px}.mini-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.mini-metric{padding:8px}.mini-metric .v{font-size:calc(13px * var(--font-scale))}
+}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
@@ -97,6 +127,7 @@ input,select{border-radius:8px;border-color:var(--line);box-shadow:var(--shadow)
 <header class="top"><div class="topin">
   <div class="brand">WATCHLIST <b>/ V2 LAB</b></div>
   <nav class="nav" aria-label="Dashboard versions"><a href="index.html">Current V1</a><a href="v2.html" class="on" aria-current="page">V2 Testing</a><a href="investors.html">Investors</a></nav>
+  <div class="font-control" role="group" aria-label="Font size"><span>Font</span><button type="button" data-font-choice="small" aria-label="Use small font" aria-pressed="false" title="Small font">A</button><button type="button" data-font-choice="medium" aria-label="Use standard font" aria-pressed="true" title="Standard font">A</button><button type="button" data-font-choice="large" aria-label="Use large font" aria-pressed="false" title="Large font">A</button></div>
   <div class="asof"><span class="live">●</span> RECORDED SIGNALS · <span id="asof"></span> · TEST INTERFACE</div>
 </div></header>
 <main class="shell">
@@ -116,11 +147,12 @@ input,select{border-radius:8px;border-color:var(--line);box-shadow:var(--shadow)
     <div class="toolbar">
       <input id="search" type="search" placeholder="Filter ticker, name or category…" aria-label="Filter ticker, name or category">
       <select id="category" aria-label="Filter category"><option value="">All categories</option></select>
+      <select id="mobile-sort" class="mobile-sort" aria-label="Sort signals"><option value="score:-1">Sort: score, high to low</option><option value="score:1">Sort: score, low to high</option><option value="ticker:1">Sort: ticker, A to Z</option><option value="ticker:-1">Sort: ticker, Z to A</option><option value="price:-1">Sort: price, high to low</option><option value="price:1">Sort: price, low to high</option><option value="signal:1">Sort: signal, A to Z</option><option value="upside:-1">Sort: analyst upside</option><option value="earnings:1">Sort: next earnings</option></select>
       <div class="filters" id="signal-filters" aria-label="Filter signal">
         <button class="active" data-filter="">All</button><button data-filter="FULL ENTRY">Full</button><button data-filter="TRANCHE 1/3">Tranche</button><button data-filter="WATCHLIST">Watch</button><button data-filter="AVOID/WAIT">Avoid</button><button data-filter="NO DATA">No data</button>
       </div>
     </div>
-    <div class="table-wrap"><table aria-label="Current quant signals"><thead><tr>
+    <div class="table-wrap signal-table-wrap"><table class="signal-table" aria-label="Current quant signals"><thead><tr>
       <th><button data-sort="ticker">Ticker</button></th><th class="optional">Category</th><th class="num"><button data-sort="price">Price / day</button></th>
       <th class="num"><button data-sort="score">Score / Δ</button></th><th><button data-sort="signal">Signal</button></th><th class="optional">Pillars /25</th>
       <th class="num optional"><button data-sort="upside">Analyst upside</button></th><th class="num optional"><button data-sort="earnings">Earnings</button></th><th>Metrics</th><th>Risk flag</th>
@@ -175,6 +207,13 @@ const sigClass = s => s==="FULL ENTRY"?"full":s==="TRANCHE 1/3"?"tranche":s==="W
 const sigTag = s => `<span class="tag ${sigClass(s)}">${esc(s)}</span>`;
 const tickerButton = t => `<button class="ticker-btn" data-ticker="${esc(t)}">${esc(t)}</button>`;
 const rowFor = t => DATA.rows.find(r=>r.ticker===t);
+const FONT_KEY = "watchlist-v2-font-size";
+function setFontSize(choice,persist=true){
+  if(!["small","medium","large"].includes(choice))choice="medium";
+  document.documentElement.dataset.fontSize=choice;
+  document.querySelectorAll("button[data-font-choice]").forEach(b=>{const active=b.dataset.fontChoice===choice;b.classList.toggle("active",active);b.setAttribute("aria-pressed",active?"true":"false");});
+  if(persist){try{localStorage.setItem(FONT_KEY,choice);}catch(e){/* Browser storage can be unavailable in private contexts. */}}
+}
 const shortDate = d => d?d.slice(5):"—";
 const htmlTable = (headers,rows) => `<div class="table-wrap"><table><thead><tr>${headers.map((h,i)=>`<th${i?' class="num"':""}>${h}</th>`).join("")}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map((c,i)=>`<td${i?' class="num"':""}>${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
 const regimeNow = () => { const s=rowFor("SPX"); return s&&f(s.price)!==null&&f(s.sma200)!==null?(s.price>=s.sma200?"RISK-ON":"RISK-OFF"):"UNKNOWN"; };
@@ -245,9 +284,10 @@ function renderSignals(){
   const rows=DATA.rows.filter(r=>(!filterSignal||r.signal===filterSignal)&&(!cat||r.category===cat)&&(!q||`${r.ticker} ${r.name} ${r.category}`.toLowerCase().includes(q)));
   rows.sort((a,b)=>{const av=sortValue(a,sortKey),bv=sortValue(b,sortKey);return(av<bv?-1:av>bv?1:0)*sortDir;});
   $("row-count").textContent=`${rows.length} of ${DATA.rows.length} names · ${expandedMetrics.size} metric panel${expandedMetrics.size===1?"":"s"} open`;
+  const mobileSort=`${sortKey}:${sortDir}`;if([...$("mobile-sort").options].some(o=>o.value===mobileSort))$("mobile-sort").value=mobileSort;
   $("signals-body").innerHTML=rows.map(r=>{
     const open=expandedMetrics.has(r.ticker);
-    const main=`<tr><td>${tickerButton(r.ticker)}<div class="name-cell" title="${esc(r.name)}">${esc(r.name)}</div></td>
+    const main=`<tr class="signal-row"><td>${tickerButton(r.ticker)}<div class="name-cell" title="${esc(r.name)}">${esc(r.name)}</div></td>
       <td class="optional"><span class="tag">${esc(r.category)}</span></td><td class="num"><b>${fmt(r.price,2)}</b><div class="delta">${colorPct(r.day_change_pct)}</div></td>
       <td class="num"><span class="score">${fmt(r.score_pct)}</span><div class="delta">${f(r.score_change_pp)===null?"new / no prior":pct(r.score_change_pp,2)+" pp"}</div></td>
       <td>${sigTag(r.signal)}${r.signal_change&&r.signal_change!=="UNCHANGED"?`<div class="delta">${esc(r.signal_change)}</div>`:""}</td>
@@ -352,6 +392,8 @@ function closeDetail(){if(typeof $("detail").close==="function")$("detail").clos
 function bindEvents(){
   document.querySelectorAll("button[data-filter]").forEach(btn=>btn.addEventListener("click",()=>{filterSignal=btn.dataset.filter;document.querySelectorAll("button[data-filter]").forEach(b=>b.classList.toggle("active",b===btn));renderSignals();}));
   $("search").addEventListener("input",renderSignals);$("category").addEventListener("change",renderSignals);
+  $("mobile-sort").addEventListener("change",e=>{const [key,dir]=e.target.value.split(":");sortKey=key;sortDir=Number(dir);renderSignals();});
+  document.querySelectorAll("button[data-font-choice]").forEach(btn=>btn.addEventListener("click",()=>setFontSize(btn.dataset.fontChoice)));
   document.querySelectorAll("button[data-sort]").forEach(btn=>btn.addEventListener("click",()=>{const k=btn.dataset.sort;if(sortKey===k)sortDir*=-1;else{sortKey=k;sortDir=k==="ticker"||k==="signal"?1:-1;}renderSignals();}));
   document.querySelectorAll("button[data-tab]").forEach(tab=>tab.addEventListener("click",()=>{document.querySelectorAll("button[data-tab]").forEach(t=>{t.classList.toggle("active",t===tab);t.setAttribute("aria-selected",t===tab?"true":"false");});document.querySelectorAll(".tab-panel").forEach(p=>p.classList.toggle("on",p.id===`tab-${tab.dataset.tab}`));}));
   $("bench-spx").addEventListener("change",()=>{benchOn.spx=$("bench-spx").checked;renderPortfolioCharts();});
@@ -362,6 +404,7 @@ function bindEvents(){
   $("detail").addEventListener("click",e=>{if(e.target===$("detail")){const r=$("detail").getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeDetail();}});
 }
 function init(){
+  let fontChoice="medium";try{fontChoice=localStorage.getItem(FONT_KEY)||"medium";}catch(e){}setFontSize(fontChoice,false);
   $("category").innerHTML='<option value="">All categories</option>'+[...new Set(DATA.rows.map(r=>r.category))].sort().map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join("");
   renderCommand();renderRegime();renderAttention();renderConcentration();renderSignals();renderPortfolio();renderIC();renderMethod();renderNews();bindEvents();bindTickerButtons();
 }
